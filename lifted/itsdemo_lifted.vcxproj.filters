@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Source Files\Named">
+      <UniqueIdentifier>{595F60A5-6950-5E5D-9252-8AF022F5AD83}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Runtime">
+      <UniqueIdentifier>{AE89D4F2-17A9-587B-92CC-E86259336E33}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Runtime">
+      <UniqueIdentifier>{AC31521E-D66F-58F2-ABD0-66CF41067558}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AddTimerProc.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="BlockRead.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="Close.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="D1_Time.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="DOSMaxAvail.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="DebugColor.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="DetectJoystick.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="DosErrorStr.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="FadePal.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="FastSqrt32.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="FastSqrt64.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="FileExist.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="FilePos.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="FileSize.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="FindKeyword.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="FreeDOSMem.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="GetDOSMem.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="GetSegLen.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="GoProtected.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="Halt.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="HexValue.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="IOResult.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="InitMouse.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="Int10.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="Keypressed.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="KillComment.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="Load32BitCode.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="LoadIFF256.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="Move32.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="ReadAllVMMMem.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="Readkey.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="RealHalt.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="RelSeek.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="RemoveTimerProc.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="Reset.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="ResizeDOSMem.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="Scankey.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="Seek.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="SeekIFFBlock.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="SetLDT.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="SetPage.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="ShrinkDOSMem.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="VESA_SetBankOptimal.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="VESA_SetMode.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="Value.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="WaitVBL.cpp">
+      <Filter>Source Files\Named</Filter>
+    </ClCompile>
+    <ClCompile Include="far_targets.cpp">
+      <Filter>Source Files\Runtime</Filter>
+    </ClCompile>
+    <ClCompile Include="global.cpp">
+      <Filter>Source Files\Runtime</Filter>
+    </ClCompile>
+    <ClCompile Include="runtime.cpp">
+      <Filter>Source Files\Runtime</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="global.h">
+      <Filter>Header Files\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="runtime.h">
+      <Filter>Header Files\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="platform.h">
+      <Filter>Header Files\Runtime</Filter>
+    </ClInclude>
+    <ClInclude Include="calls.h">
+      <Filter>Header Files\Runtime</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Release" />
+    <BuildType Name="Unoptimized" />
+    <BuildType Name="UnoptimizedHost" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="win/itsdemo_win.vcxproj" Id="1a2f9931-62cc-475c-a129-84a4118e5642" DefaultStartup="true">
+    <BuildType Solution="Unoptimized|*" Project="Debug" />
+    <BuildType Solution="UnoptimizedHost|*" Project="DebugOpt" />
+  </Project>
+  <Project Path="lifted/itsdemo_lifted.vcxproj" Id="c3a91e40-7b2d-4f18-9a6e-2d5c8b71e0f3">
+    <BuildType Solution="Unoptimized|*" Project="Debug" />
+    <BuildType Solution="UnoptimizedHost|*" Project="DebugOpt" />
+  </Project>
+</Solution>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="DebugOpt|x64">
+      <Configuration>DebugOpt</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{C3A91E40-7B2D-4F18-9A6E-2D5C8B71E0F3}</ProjectGuid>
+    <RootNamespace>itsdemo_lifted</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.28000.0</WindowsTargetPlatformVersion>
+    <MinimumVisualStudioVersion>18.0</MinimumVisualStudioVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DebugOpt|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <TargetName>itsdemo_lifted</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <!-- DebugOpt: the lifted lib compiled /O2 against the debug CRT (findings.md
+       "Debug-build wall time"). /RTC1 and /ZI are off because both conflict with /O2. -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DebugOpt|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>_DEBUG;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <!-- Release is the everyday config (adr decision in findings.md "Debug-build wall
+       time"): the lifted code is print-debugged, so it carries full debug symbols
+       (/Zi + pdb) while compiling /O2. -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="AddTimerProc.cpp" />
+    <ClCompile Include="BlockRead.cpp" />
+    <ClCompile Include="Close.cpp" />
+    <ClCompile Include="D1_Time.cpp" />
+    <ClCompile Include="DOSMaxAvail.cpp" />
+    <ClCompile Include="DebugColor.cpp" />
+    <ClCompile Include="DetectJoystick.cpp" />
+    <ClCompile Include="DosErrorStr.cpp" />
+    <ClCompile Include="FadePal.cpp" />
+    <ClCompile Include="FastSqrt32.cpp" />
+    <ClCompile Include="FastSqrt64.cpp" />
+    <ClCompile Include="FileExist.cpp" />
+    <ClCompile Include="FilePos.cpp" />
+    <ClCompile Include="FileSize.cpp" />
+    <ClCompile Include="FindKeyword.cpp" />
+    <ClCompile Include="FreeDOSMem.cpp" />
+    <ClCompile Include="GetDOSMem.cpp" />
+    <ClCompile Include="GetSegLen.cpp" />
+    <ClCompile Include="GoProtected.cpp" />
+    <ClCompile Include="Halt.cpp" />
+    <ClCompile Include="HexValue.cpp" />
+    <ClCompile Include="IOResult.cpp" />
+    <ClCompile Include="InitMouse.cpp" />
+    <ClCompile Include="Int10.cpp" />
+    <ClCompile Include="Keypressed.cpp" />
+    <ClCompile Include="KillComment.cpp" />
+    <ClCompile Include="Load32BitCode.cpp" />
+    <ClCompile Include="LoadIFF256.cpp" />
+    <ClCompile Include="Move32.cpp" />
+    <ClCompile Include="ReadAllVMMMem.cpp" />
+    <ClCompile Include="Readkey.cpp" />
+    <ClCompile Include="RealHalt.cpp" />
+    <ClCompile Include="RelSeek.cpp" />
+    <ClCompile Include="RemoveTimerProc.cpp" />
+    <ClCompile Include="Reset.cpp" />
+    <ClCompile Include="ResizeDOSMem.cpp" />
+    <ClCompile Include="Scankey.cpp" />
+    <ClCompile Include="Seek.cpp" />
+    <ClCompile Include="SeekIFFBlock.cpp" />
+    <ClCompile Include="SetLDT.cpp" />
+    <ClCompile Include="SetPage.cpp" />
+    <ClCompile Include="ShrinkDOSMem.cpp" />
+    <ClCompile Include="VESA_SetBankOptimal.cpp" />
+    <ClCompile Include="VESA_SetMode.cpp" />
+    <ClCompile Include="Value.cpp" />
+    <ClCompile Include="WaitVBL.cpp" />
+    <ClCompile Include="far_targets.cpp" />
+    <ClCompile Include="global.cpp" />
+    <ClCompile Include="runtime.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="global.h" />
+    <ClInclude Include="runtime.h" />
+    <ClInclude Include="platform.h" />
+    <ClInclude Include="calls.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
