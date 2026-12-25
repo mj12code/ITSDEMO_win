@@ -55,7 +55,7 @@ py -m pip install -r requirements.txt
 python develop/analysis/prepare.py
 ```
 
-`prepare.py` fetches `ndisasm.exe` into `tools/nasm/` when it is missing, unpacks the PKLITE image to `data/bin/unpacked_image.bin`, extracts MegaFile members to `data/megafile/`, lifts the 16-bit image from entry `0x713C`, lifts the five `.32` modules, writes `lifted/far32_targets.cpp`, and updates `lifted/itsdemo_lifted.vcxproj` and `lifted/itsdemo_lifted.vcxproj.filters`. The shipped `lifted/global.h` keeps the DATA field names the handwritten host already uses; a lift adds new accesses without renaming those fields.
+`prepare.py` fetches `ndisasm.exe` into `tools/nasm/` when it is missing, unpacks the PKLITE image to `data/bin/unpacked_image.bin`, extracts MegaFile members to `data/megafile/`, lifts the 16-bit image from entry `0x713C`, lifts the five `.32` modules, writes `lifted/far32_targets.cpp`, keeps the shipped `lifted/dyn_far_*.cpp` slot dispatchers, and updates `lifted/itsdemo_lifted.vcxproj` and `lifted/itsdemo_lifted.vcxproj.filters`. The shipped `lifted/global.h` keeps the DATA field names the handwritten host already uses; a lift adds new accesses without renaming those fields.
 
 4. Build and run:
 

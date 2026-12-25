@@ -67,6 +67,7 @@ lifted/*.cpp
 !lifted/far_targets.cpp
 !lifted/global.cpp
 !lifted/runtime.cpp
+!lifted/dyn_far_*.cpp
 lifted/*.h
 !lifted/calls.h
 !lifted/global.h

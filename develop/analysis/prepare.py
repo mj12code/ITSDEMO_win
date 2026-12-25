@@ -518,10 +518,39 @@ def register_vcxproj() -> None:
     write_lifted_filters()
 
 
+def dyn_far_names() -> list[str]:
+    names = sorted(p.stem for p in LIFT.glob("dyn_far_*.cpp"))
+    required = ("dyn_far_29912", "dyn_far_5de4_di20", "dyn_far_634b_di20")
+    missing = [name for name in required if name not in names]
+    if missing:
+        raise SystemExit("missing shipped slot dispatcher: " + ", ".join(missing))
+    return names
+
+
+def add_dyn_far_decls(names: list[str]) -> None:
+    path = LIFT / "calls.h"
+    existing: dict[str, bool] = {}
+    if path.is_file():
+        for match in re.finditer(r"^(FAR )?void (\w+)\(void\);", path.read_text(encoding="utf-8"), re.M):
+            existing[match.group(2)] = bool(match.group(1))
+    missing = [name for name in names if name not in existing]
+    if not missing:
+        return
+    for name in missing:
+        existing[name] = False
+    lines = ["#pragma once", '#include "runtime.h"', ""]
+    for call_name in sorted(existing):
+        prefix = "FAR " if existing[call_name] else ""
+        lines.append(f"{prefix}void {call_name}(void);")
+    lines.append("")
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
 def apply_dyn_far() -> None:
+    names = dyn_far_names()
     slots = []
-    for path in LIFT.glob("dyn_far_*.cpp"):
-        m = SLOT_FILE_RE.match(path.name)
+    for name in names:
+        m = SLOT_FILE_RE.match(name + ".cpp")
         if m:
             slots.append(m.group(1).lower())
     changed = 0
@@ -551,6 +580,7 @@ def apply_dyn_far() -> None:
         if new != text:
             path.write_text(new, encoding="utf-8")
             changed += 1
+    add_dyn_far_decls(names)
     print(f"dyn_far call sites updated in {changed} files")
 
 

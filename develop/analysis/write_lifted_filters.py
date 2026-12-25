@@ -61,7 +61,7 @@ def guid_for(name: str) -> str:
 
 
 def source_filter(name: str) -> str:
-    if name in RUNTIME_CPP:
+    if name in RUNTIME_CPP or name.startswith("dyn_far_"):
         return r"Source Files\Runtime"
     if name.startswith("nosym_"):
         return r"Source Files\nosym"
